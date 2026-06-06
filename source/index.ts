@@ -199,8 +199,14 @@ function initRequestsFiltering(): void {
 		urls: [
 			`*://*.${messengerDomain}/*typ.php*`, // Type indicator blocker
 			`*://*.${messengerDomain}/*change_read_status.php*`, // Seen indicator blocker
+			`*://*.${messengerDomain}/*mark_seen.php*`, // Seen indicator blocker
 			`*://*.${messengerDomain}/*delivery_receipts*`, // Delivery receipts indicator blocker
 			`*://*.${messengerDomain}/*unread_threads*`, // Delivery receipts indicator blocker
+			'*://*.facebook.com/*typ.php*', // Type indicator blocker
+			'*://*.facebook.com/*change_read_status.php*', // Seen indicator blocker
+			'*://*.facebook.com/*mark_seen.php*', // Seen indicator blocker
+			'*://*.facebook.com/*delivery_receipts*', // Delivery receipts indicator blocker
+			'*://*.facebook.com/*unread_threads*', // Delivery receipts indicator blocker
 			'*://*.fbcdn.net/images/emoji.php/v9/*', // Emoji
 			'*://*.facebook.com/images/emoji.php/v9/*', // Emoji
 		],
@@ -211,7 +217,7 @@ function initRequestsFiltering(): void {
 			callback(await processEmojiUrl(url));
 		} else if (url.includes('typ.php')) {
 			callback({cancel: config.get('block.typingIndicator' as any)});
-		} else if (url.includes('change_read_status.php')) {
+		} else if (url.includes('change_read_status.php') || url.includes('mark_seen.php')) {
 			callback({cancel: config.get('block.chatSeen' as any)});
 		} else if (url.includes('delivery_receipts') || url.includes('unread_threads')) {
 			callback({cancel: config.get('block.deliveryReceipt' as any)});
